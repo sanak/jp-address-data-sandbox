@@ -31,7 +31,7 @@ export const mapStyle = {
       minzoom: 5,
       maxzoom: 14,
       attribution:
-        '<a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2024.html:" target="_blank">「国土数値情報（行政区域データ）」</a>（国土交通省）を加工して作成',
+        '<a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2026.html" target="_blank">「国土数値情報（行政区域データ）」</a>（国土交通省）を加工して作成',
     },
     'census-boundary': {
       type: 'vector',

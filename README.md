@@ -20,11 +20,11 @@ Webブラウザ上での地図表示や逆ジオコーディングなど、様�
 ### admin-boundary
 
 * 出典(ファイル名 | 最新アセットダウンロードURL):
-  * PMTiles: `admin-boundary.pmtiles` | https://github.com/sanak/jp-address-data-sandbox/releases/download/v0.2.0/admin-boundary.pmtiles
-* 原初データ出典: [「国土数値情報（行政区域データ 2025年（令和7年）版）」（国土交通省）](https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2025.html)
+  * PMTiles: `admin-boundary.pmtiles` | https://github.com/sanak/jp-address-data-sandbox/releases/download/v0.3.0/admin-boundary.pmtiles
+* 原初データ出典: [「国土数値情報（行政区域データ 2026年（令和8年）版）」（国土交通省）](https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2026.html)
   * 利用規約: [国土数値情報ダウンロードサイトコンテンツ利用規約（政府標準利用規約準拠版）](https://nlftp.mlit.go.jp/ksj/other/agreement.html#agree-01)
-  * データ仕様: [「国土数値情報（行政区域データ 2025年（令和7年）版）」（国土交通省）](https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2025.html)
-* 概要: [「国土数値情報（行政区域データ 2025年（令和7年）版）」（国土交通省）](https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2025.html) を加工して作成
+  * データ仕様: [「国土数値情報（行政区域データ 2026年（令和8年）版）」（国土交通省）](https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2026.html)
+* 概要: [「国土数値情報（行政区域データ 2026年（令和8年）版）」（国土交通省）](https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2026.html) を加工して作成
 * レイヤ名: `admin-boundary`
 * ジオメトリ種別: MultiPolygon
   * [mapshaper](https://github.com/mbloch/mapshaper) によるディゾルブ処理を行っています。
@@ -39,7 +39,7 @@ Webブラウザ上での地図表示や逆ジオコーディングなど、様�
 ### census-boundary
 
 * 出典(ファイル名 | 最新アセットダウンロードURL):
-  * PMTiles: `census-boundary.pmtiles` | https://github.com/sanak/jp-address-data-sandbox/releases/download/v0.2.0/census-boundary.pmtiles
+  * PMTiles: `census-boundary.pmtiles` | https://github.com/sanak/jp-address-data-sandbox/releases/download/v0.3.0/census-boundary.pmtiles
 * 原初データ出典: [「令和２年国勢調査 町丁・字等別境界データ 2020年（JGD2011）」（総務省統計局）](https://www.e-stat.go.jp/gis/statmap-search?page=1&type=2&aggregateUnitForBoundary=A&toukeiCode=00200521&toukeiYear=2020&serveyId=A002005212020&datum=2011)
   * 利用規約: [利用規約 | 政府統計の総合窓口](https://www.e-stat.go.jp/terms-of-use)
   * データ仕様(PDF): [令和２年国勢調査 町丁・字等境界データ データベース定義書](https://www.e-stat.go.jp/help/data-definition-information/downloaddata/A002005212020.pdf)
@@ -60,11 +60,11 @@ Webブラウザ上での地図表示や逆ジオコーディングなど、様�
 ### town-point
 
 * 出典(ファイル名 | 最新アセットダウンロードURL):
-  * PMTiles: `town-point.pmtiles` | https://github.com/sanak/jp-address-data-sandbox/releases/download/v0.2.0/town-point.pmtiles
-* 原初データ出典: [「位置参照情報ダウンロードサービス（大字・町丁目レベル）令和6年」（国土交通省）](https://nlftp.mlit.go.jp/isj/index.html)
+  * PMTiles: `town-point.pmtiles` | https://github.com/sanak/jp-address-data-sandbox/releases/download/v0.3.0/town-point.pmtiles
+* 原初データ出典: [「位置参照情報ダウンロードサービス（大字・町丁目レベル）令和7年」（国土交通省）](https://nlftp.mlit.go.jp/isj/index.html)
   * 利用規約: [位置参照情報ダウンロードサービスコンテンツ利用規約](https://nlftp.mlit.go.jp/ksj/other/agreement.html#agree-03)
-  * データ仕様: [大字・町丁目レベル位置参照情報 (2024年版) データ形式](https://nlftp.mlit.go.jp/isj/dls/form/18.0b.html)
-* 概要: [「位置参照情報ダウンロードサービス（大字・町丁目レベル）令和6年」（国土交通省）](https://nlftp.mlit.go.jp/isj/index.html) を加工して作成
+  * データ仕様: [大字・町丁目レベル位置参照情報 (2025年版) データ形式](https://nlftp.mlit.go.jp/isj/dls/form/19.0b.html)
+* 概要: [「位置参照情報ダウンロードサービス（大字・町丁目レベル）令和7年」（国土交通省）](https://nlftp.mlit.go.jp/isj/index.html) を加工して作成
 * レイヤ名: `town-point`
 * ジオメトリ種別: Point
 * 属性: [town-point.vrt](data-tmp/isj/town-point.vrt)
@@ -82,11 +82,11 @@ Webブラウザ上での地図表示や逆ジオコーディングなど、様�
 ### block-point
 
 * 出典(ファイル名 | 最新アセットダウンロードURL):
-  * PMTiles: `block-point.pmtiles` | https://github.com/sanak/jp-address-data-sandbox/releases/download/v0.2.0/block-point.pmtiles
-* 原初データ出典: [「位置参照情報ダウンロードサービス（街区レベル）令和6年」（国土交通省）](https://nlftp.mlit.go.jp/isj/index.html)
+  * PMTiles: `block-point.pmtiles` | https://github.com/sanak/jp-address-data-sandbox/releases/download/v0.3.0/block-point.pmtiles
+* 原初データ出典: [「位置参照情報ダウンロードサービス（街区レベル）令和7年」（国土交通省）](https://nlftp.mlit.go.jp/isj/index.html)
   * 利用規約: [位置参照情報ダウンロードサービスコンテンツ利用規約](https://nlftp.mlit.go.jp/ksj/other/agreement.html#agree-03)
-  * データ仕様: [街区レベル位置参照情報 (2024年版) データ形式](https://nlftp.mlit.go.jp/isj/dls/form/23.0a.html)
-* 概要: [「位置参照情報ダウンロードサービス（街区レベル）令和6年」（国土交通省）](https://nlftp.mlit.go.jp/isj/index.html) を加工して作成
+  * データ仕様: [街区レベル位置参照情報 (2025年版) データ形式](https://nlftp.mlit.go.jp/isj/dls/form/24.0a.html)
+* 概要: [「位置参照情報ダウンロードサービス（街区レベル）令和7年」（国土交通省）](https://nlftp.mlit.go.jp/isj/index.html) を加工して作成
 * レイヤ名: `block-point`
 * ジオメトリ種別: Point
 * 属性: [block-point.vrt](data-tmp/isj/block-point.vrt)
@@ -136,6 +136,15 @@ npm install
 npm run download
 npm run build:data
 ```
+
+対象のデータ(`ksj`: 行政区域、 `isj`: 位置参照情報、 `estat`: 国勢調査、 `jusho`: 住居表示住所)を指定して、一部のみ実行することもできます。
+
+```bash
+npm run download -- ksj isj jusho
+npm run build:data -- ksj isj jusho
+```
+
+**注意: 生成済みのファイルがある場合は処理がスキップされるため、データの版を更新する際は `data-tmp` 、 `data` フォルダ内の対象ファイルを事前に削除してください。**
 
 * リリースデータには含めていませんが、 [電子国土基本図（地名情報）「住居表示住所」（国土交通省）](https://www.gsi.go.jp/kihonjohochousa/jukyo_jusho.html) のデータも含みます。
 * `data/flatgeobuf` フォルダ内のFlatGeobuf形式のファイル、 `data/pmtiles` フォルダ内にPMTiles形式のファイルが生成されますので、FlatGeobufファイルについてはQGIS、PMTilesファイルについては [PMTiles Viewer](https://pmtiles.io/) などで詳細を確認できます。
