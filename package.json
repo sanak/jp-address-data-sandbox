@@ -23,11 +23,11 @@
     "vite": "^8.4.6"
   },
   "dependencies": {
-    "@maplibre/maplibre-gl-geocoder": "^1.9.0",
-    "@maplibre/maplibre-gl-inspect": "^1.7.1",
-    "@watergis/maplibre-gl-legend": "^2.0.5",
+    "@maplibre/maplibre-gl-geocoder": "^1.10.0",
+    "@maplibre/maplibre-gl-inspect": "^1.9.0",
+    "@watergis/maplibre-gl-legend": "^4.2.1",
     "events": "^3.3.0",
-    "maplibre-gl": "^5.6.1",
-    "pmtiles": "^4.3.0"
+    "maplibre-gl": "^6.23.1",
+    "pmtiles": "^4.5.0"
   }
 }

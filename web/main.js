@@ -5,13 +5,16 @@ import '@watergis/maplibre-gl-legend/dist/maplibre-gl-legend.css'
 import '@maplibre/maplibre-gl-inspect/dist/maplibre-gl-inspect.css'
 import './ctrl-overrides.css'
 
-import maplibregl from 'maplibre-gl'
+import * as maplibregl from 'maplibre-gl'
+import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
 import * as pmtiles from 'pmtiles'
 import MaplibreGeocoder from '@maplibre/maplibre-gl-geocoder'
 import { MaplibreLegendControl } from '@watergis/maplibre-gl-legend'
 import MaplibreInspect from '@maplibre/maplibre-gl-inspect'
 import { mapStyle, appendResidentPoint } from './map-style.js'
 import { fetchMuniCodes } from './fetch-muni-codes.js'
+
+maplibregl.setWorkerUrl(maplibreWorkerUrl)
 
 const muniCodes = {}
 fetchMuniCodes(muniCodes)
@@ -161,6 +164,13 @@ map.addControl(
 map.addControl(
   new MaplibreInspect({
     useInspectStyle: false,
+    // 自動検出は pmtiles:// を fetch できずエラーになるため、明示的に指定する
+    sources: {
+      'admin-boundary': ['admin-boundary'],
+      'census-boundary': ['census-boundary'],
+      'town-point': ['town-point'],
+      'block-point': ['block-point'],
+    },
     popup: new maplibregl.Popup({
       closeButton: false,
       closeOnClick: false,
