@@ -9,11 +9,9 @@ on:
   # Actionsタブから手動でワークフローを実行できるようにします
   workflow_dispatch:
 
-# GITHUB_TOKEN のパーミッションを設定し、GitHub Pagesへのデプロイを許可します
+# GITHUB_TOKEN のパーミッションは読み取りのみとし、デプロイに必要な権限はジョブごとに許可します
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 # 1つの同時デプロイメントを可能にする
 concurrency:
@@ -21,12 +19,11 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # デプロイするだけなので、単一のデプロイジョブ
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -40,20 +37,10 @@ jobs:
       - name: Build
         run: npm run build:web
       - name: Download pmtiles
-        run: |
-          mkdir -p dist/pmtiles
-          USER=${{ github.repository_owner }}
-          REPO=${{ github.event.repository.name }}
-          # GitHub APIを使って最新リリースの情報を取得
-          LATEST_RELEASE=$(curl -s https://api.github.com/repos/$USER/$REPO/releases/latest)
-          # アセットのダウンロードURLを抽出し、`.pmtiles`で終わるものをフィルタリング
-          ASSETS=$(echo $LATEST_RELEASE | jq -r '.assets[] | select(.name | endswith(".pmtiles")) | .browser_download_url')
-          # dist/pmtilesフォルダに移動して、フィルタリングされた各アセットをダウンロード
-          cd dist/pmtiles
-          for ASSET in $ASSETS; do
-            curl -L -O $ASSET
-          done
-          cd ../..
+        env:
+          GH_TOKEN: ${{ github.token }}
+        # 最新リリースの PMTiles を取得 (未認証の API 呼び出しはレート制限で失敗することがある)
+        run: gh release download --repo "$GITHUB_REPOSITORY" --pattern '*.pmtiles' --dir dist/pmtiles
       - name: Setup Pages
         uses: actions/configure-pages@v6
       - name: Upload artifact
@@ -61,6 +48,22 @@ jobs:
         with:
           # dist フォルダーのアップロード
           path: './dist'
+
+  # アップロードと分けることで、失敗時にデプロイのみ再実行できるようにする
+  deploy:
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      # アップロード直後はアーティファクトが一覧に現れないことがあるため待機する
+      # https://github.com/actions/deploy-pages/issues/451
+      - name: Wait for artifact listing
+        run: sleep 60
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
