@@ -105,7 +105,7 @@ Webブラウザ上での地図表示や逆ジオコーディングなど、様�
 ### 共通
 
 必須要件:
-* Node.js: 22.13.0 以上
+* Node.js: 24 以上 ([.nvmrc](.nvmrc) を参照)
 
 ```bash
 npm install
