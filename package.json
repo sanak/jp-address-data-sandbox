@@ -13,9 +13,6 @@
     "build:web": "vite build web",
     "preview": "vite preview web"
   },
-  "engine": {
-    "node": ">=22.13.0"
-  },
   "devDependencies": {
     "@eslint/js": "^9.31.0",
     "eslint": "^9.31.0",
